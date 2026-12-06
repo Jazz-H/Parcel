@@ -1,7 +1,5 @@
 ## Purpose & direction
 
-> DRAFT: confirm
-
 **For:** Jazz, as a buy-and-hold real-estate investor; also a public portfolio project (`docs/portfolio-entry.md`).
 **Job:** turn officially published housing data (Redfin, Zillow ZORI) into a refreshable SQLite star schema of monthly
 metro metrics that a Power BI report reads to answer **market selection** (where to look) and **timing** (heating or
