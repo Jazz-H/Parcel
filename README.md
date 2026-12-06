@@ -117,7 +117,11 @@ for the source-field findings.
 parcel/        # python package: ingest/ transform/ db/ config.py run.py
 data/sample/   # committed sample DB + CSV exports (reproducible without network)
 db/            # built parcel.sqlite (gitignored; sample committed)
+tests/         # pytest: the transforms (clean, geo, metrics)
 powerbi/       # MEASURES.md (DAX, relationships, wireframes)
-docs/          # data-spike findings, architecture notes
+docs/          # data-spike findings, architecture notes; docs/agents/ for Claude Code
 config.yml     # target markets + source URLs
+CLAUDE.md      # purpose & direction (draft), Layout: By-Type
+GLOSSARY.md    # the project's terms
+package.json   # dev-only: Prettier + the Husky pre-commit hook (nothing ships)
 ```
