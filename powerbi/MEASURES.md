@@ -4,7 +4,7 @@ Everything needed to assemble the report from `db/parcel.sqlite` (or
 `data/sample/parcel_sample.sqlite`): data connection, relationships, DAX measures,
 what-if parameters, and a view-by-view wireframe. Copy the DAX verbatim.
 
-> **Companions:** import **`parcel-theme.json`** (*View → Themes → Browse*) for the palette
+> **Companions:** import **`parcel-theme.json`** (_View → Themes → Browse_) for the palette
 > and typography, and follow **`LAYOUT.md`** for exact per-visual pixel coordinates.
 
 ---
@@ -14,13 +14,14 @@ what-if parameters, and a view-by-view wireframe. Copy the DAX verbatim.
 Power BI Desktop → **Get Data**. Two reliable options for SQLite:
 
 - **ODBC** (recommended): install the SQLite ODBC driver (http://www.ch-werner.de/sqliteodbc/),
-  create a DSN pointing at `parcel.sqlite`, then *Get Data → ODBC → that DSN*. Import mode.
+  create a DSN pointing at `parcel.sqlite`, then _Get Data → ODBC → that DSN_. Import mode.
 - **CSV fallback**: `data/sample/fact_market.csv` + `dim_region.csv` if you'd rather skip ODBC.
   (You'll lose the `meta` and `dim_date` tables — build a date table in DAX instead, §4.)
 
 Load all four tables: **fact_market, dim_region, dim_date, meta**.
 
 ### Power Query notes
+
 - `fact_market.date` and `dim_date.date` → set type **Date**.
 - Numeric measure columns → **Decimal Number** (SQLite stores them as REAL/TEXT depending on driver; force the type).
 - `dim_region.is_anchor` → **True/False**.
@@ -31,10 +32,10 @@ Load all four tables: **fact_market, dim_region, dim_date, meta**.
 
 ## 2. Relationships (star)
 
-| From | To | Cardinality | Direction |
-|---|---|---|---|
-| `fact_market[region_id]` | `dim_region[region_id]` | many-to-one | single |
-| `fact_market[date]` | `dim_date[date]` | many-to-one | single |
+| From                     | To                      | Cardinality | Direction |
+| ------------------------ | ----------------------- | ----------- | --------- |
+| `fact_market[region_id]` | `dim_region[region_id]` | many-to-one | single    |
+| `fact_market[date]`      | `dim_date[date]`        | many-to-one | single    |
 
 Mark **`dim_date`** as the official **Date table** (Table tools → Mark as date table → `date`).
 Do **not** relate `meta` to anything.
@@ -46,12 +47,12 @@ Do **not** relate `meta` to anything.
 Create these as **numeric range** parameters (they generate a table + slicer + a
 `Selected Value` measure each):
 
-| Parameter | Min | Max | Increment | Default |
-|---|---|---|---|---|
-| `Down Payment %` | 0.05 | 0.50 | 0.05 | 0.25 |
-| `Interest Rate` | 0.03 | 0.10 | 0.0025 | 0.07 |
-| `Loan Term (yrs)` | 15 | 30 | 5 | 30 |
-| `Expense Ratio` | 0.20 | 0.60 | 0.05 | 0.45 |
+| Parameter         | Min  | Max  | Increment | Default |
+| ----------------- | ---- | ---- | --------- | ------- |
+| `Down Payment %`  | 0.05 | 0.50 | 0.05      | 0.25    |
+| `Interest Rate`   | 0.03 | 0.10 | 0.0025    | 0.07    |
+| `Loan Term (yrs)` | 15   | 30   | 5         | 30      |
+| `Expense Ratio`   | 0.20 | 0.60 | 0.05      | 0.45    |
 
 These feed Cap Rate (override of the ETL default) and Cash-on-Cash (§5.4).
 
@@ -78,6 +79,7 @@ ADDCOLUMNS (
 Create a measures-only table (`_Measures`) to keep them tidy. All measures below.
 
 ### 5.1 KPI header (from `meta`)
+
 ```DAX
 Last Updated = LOOKUPVALUE ( meta[value], meta[key], "last_updated" )
 Regions Tracked = INT ( LOOKUPVALUE ( meta[value], meta[key], "regions_tracked" ) )
@@ -88,7 +90,9 @@ Date Range =
 ```
 
 ### 5.2 Core market measures
+
 Use the **last date in context** so cards/tables show the latest value per region.
+
 ```DAX
 -- Keep a date scalar in a VAR, then filter by it. Do NOT reference a measure
 -- (e.g. [Latest Date]) inside a CALCULATE boolean filter — DAX rejects it with
@@ -119,12 +123,15 @@ Inventory =
 VAR d = MAX ( fact_market[date] )
 RETURN CALCULATE ( AVERAGE ( fact_market[inventory] ), fact_market[date] = d )
 ```
+
 For the **trend lines** in View 2 use the columns directly (no `[Latest Date]` filter),
 e.g. `Median Sale Price (trend) = AVERAGE ( fact_market[median_sale_price] )`.
 
 ### 5.3 YoY appreciation
+
 Self-contained (uses a date VAR, so it needs no marked date table — important here,
 since `dim_date` is monthly and can't be marked):
+
 ```DAX
 YoY Appreciation =
 VAR d = MAX ( fact_market[date] )
@@ -134,9 +141,11 @@ RETURN DIVIDE ( Now - Prior, Prior )
 ```
 
 ### 5.4 Rent-based metrics (activate when Zillow rent is loaded)
+
 The ETL already writes `rent_to_price`, `gross_rent_multiplier`, `est_cap_rate`
 (null until Zillow is ingested). Surface them, and add a what-if-driven cap rate /
 cash-on-cash:
+
 ```DAX
 Median Rent =
 VAR d = MAX ( fact_market[date] )
@@ -177,9 +186,11 @@ VAR AnnualCash   = AnnualNOI - AnnualDebt
 VAR CashInvested = Price * DownPct
 RETURN DIVIDE ( AnnualCash, CashInvested )
 ```
+
 > `[<Parameter> Value]` are the auto-generated selected-value measures from §3.
 
 ### 5.5 Market temperature (z-score blend)
+
 A composite, computed **across the regions currently visible**, for the latest month.
 Hotter = **lower** months-of-supply, **lower** price-cut share, **higher** list-to-sale.
 We z-score each component across regions, invert the two "lower is hotter" ones, and average.
@@ -222,6 +233,7 @@ AVERAGEX (
     [Value]
 )
 ```
+
 Positive = hotter than the peer set; negative = cooler. Apply a diverging color scale
 (blue → red) on this measure in the ranking table/map.
 
@@ -229,7 +241,8 @@ Positive = hotter than the peer set; negative = cooler. Apply a diverging color 
 
 ## 6. View-by-view wireframe
 
-### View 1 — Market Ranking  *"Where should I look?"*
+### View 1 — Market Ranking _"Where should I look?"_
+
 - **KPI strip (top):** cards — `Last Updated`, `Regions Tracked`, `Date Range`, `Data Sources`.
 - **Left ~55%:** Filled **Map** (`dim_region[metro]` or city; bubble size = `Median Sale Price`,
   color = `Market Temperature`).
@@ -239,7 +252,8 @@ Positive = hotter than the peer set; negative = cooler. Apply a diverging color 
   `Rent to Price`, `Cap Rate (what-if)`. Default sort: `Market Temperature` desc.
 - **Slicer:** `dim_region[state]`; toggle `dim_region[is_anchor]`.
 
-### View 2 — Market Detail  *"Is now the time?"*
+### View 2 — Market Detail _"Is now the time?"_
+
 - **Slicer (single-select):** `dim_region[metro]` (default = Charlotte).
 - **Cards:** `Median Sale Price`, `YoY Appreciation`, `Days on Market`, `Months of Supply`.
 - **Line charts (x = `dim_date[date]`):**
@@ -250,11 +264,13 @@ Positive = hotter than the peer set; negative = cooler. Apply a diverging color 
   `Cash on Cash (what-if)`, `Gross Rent Multiplier`.
 
 ### View 3 — KPI header
+
 Can be the strip atop View 1, or a standalone summary page: the four meta cards plus a
 one-line method note and source credits (Redfin, Zillow). Honesty cue: surface
 `Last Updated` prominently.
 
 ### (Stretch) View 4 — Deal Screener
+
 Table on `fact_listing` with `Cap Rate`, `Cash on Cash`, `Deal Score`; the §3 what-if panel
 recalculates live. Build after `fact_listing` is populated (RentCast/SimplyRETS).
 
@@ -262,5 +278,5 @@ recalculates live. Build after `fact_listing` is populated (RentCast/SimplyRETS)
 
 ## 7. Publish
 
-File → Publish → *Publish to web (public)* → copy the embed/live link into the README and
+File → Publish → _Publish to web (public)_ → copy the embed/live link into the README and
 portfolio entry. Capture 3–5 screenshots (Views 1–2, the map, the what-if panel) for the gallery.

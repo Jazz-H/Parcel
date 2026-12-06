@@ -22,11 +22,13 @@ portfolio repo's `Portfolio.jsx`. Fill the `TODO` live link.
 - **Visit live:** `TODO` — Tableau Public link
 
 **Challenge**
-> Raw sales and profit exports answer *what happened*, not *what to do about it*. A manager
+
+> Raw sales and profit exports answer _what happened_, not _what to do about it_. A manager
 > doesn't need another spreadsheet — they need to see at a glance which products, regions, and
 > periods are driving the business and where margin is leaking, without waiting on an analyst.
 
 **Approach**
+
 > Modeled the sales and profit data into a clean, filterable structure, defined the KPIs that
 > matter — revenue, profit, and margin % plus their period-over-period trends — as calculated
 > fields, then built an interactive Tableau dashboard with filters and drill-downs so a manager
@@ -34,16 +36,17 @@ portfolio repo's `Portfolio.jsx`. Fill the `TODO` live link.
 > instant, no-login sharing.
 
 **Outcome**
+
 > A shareable, self-serve dashboard that replaces a static export: filter by segment, read the
 > trend, and act — decisions in seconds instead of a data request.
 
-**Results** *(three cards — bold header + short line)*
+**Results** _(three cards — bold header + short line)_
 
-| Header | Line |
-|---|---|
-| **Published** | Live on Tableau Public |
-| **Interactive** | Filter by product, region & time |
-| **Decision-ready** | KPIs and trends at a glance |
+| Header             | Line                             |
+| ------------------ | -------------------------------- |
+| **Published**      | Live on Tableau Public           |
+| **Interactive**    | Filter by product, region & time |
+| **Decision-ready** | KPIs and trends at a glance      |
 
 ---
 

@@ -1,20 +1,20 @@
 # Phase 0 — Data Spike Findings
 
-*Run date: 2026-06-23. Goal: confirm real source fields, grain, and the region join key before writing schema.*
+_Run date: 2026-06-23. Goal: confirm real source fields, grain, and the region join key before writing schema._
 
 ## Network reality in this environment
 
 The remote environment uses an **allowlist network policy**. Reachability tested:
 
-| Source | Host | Status | Notes |
-|---|---|---|---|
-| **Redfin Data Center** | `redfin-public-data.s3.us-west-2.amazonaws.com` | ✅ 200 | Full market tracker available |
-| **Realtor.com Econ Research** | `econdata.s3-us-west-2.amazonaws.com` | ✅ 200 | Core inventory metrics available |
-| GitHub | `raw.githubusercontent.com` | ✅ 200 | — |
-| **Zillow Research (ZHVI/ZORI)** | `files.zillowstatic.com`, `www.zillow.com` | ❌ 403 `host_not_allowed` | **Blocked** |
-| **US Census ACS** | `api.census.gov`, `www2.census.gov` | ❌ 403 | **Blocked** |
-| HUD Fair Market Rents | `huduser.gov`, `hudexchange.info` | ❌ 403 | **Blocked** |
-| RentCast | `api.rentcast.io` | ❌ 403 | **Blocked** |
+| Source                          | Host                                            | Status                    | Notes                            |
+| ------------------------------- | ----------------------------------------------- | ------------------------- | -------------------------------- |
+| **Redfin Data Center**          | `redfin-public-data.s3.us-west-2.amazonaws.com` | ✅ 200                    | Full market tracker available    |
+| **Realtor.com Econ Research**   | `econdata.s3-us-west-2.amazonaws.com`           | ✅ 200                    | Core inventory metrics available |
+| GitHub                          | `raw.githubusercontent.com`                     | ✅ 200                    | —                                |
+| **Zillow Research (ZHVI/ZORI)** | `files.zillowstatic.com`, `www.zillow.com`      | ❌ 403 `host_not_allowed` | **Blocked**                      |
+| **US Census ACS**               | `api.census.gov`, `www2.census.gov`             | ❌ 403                    | **Blocked**                      |
+| HUD Fair Market Rents           | `huduser.gov`, `hudexchange.info`               | ❌ 403                    | **Blocked**                      |
+| RentCast                        | `api.rentcast.io`                               | ❌ 403                    | **Blocked**                      |
 
 **Consequence:** Only **sale-side** market data is reachable. **No rent source is currently
 reachable**, which affects the rent-driven metrics (rent-to-price / 1% rule, GRM, cap rate).
@@ -49,23 +49,23 @@ See "Open decision" at the bottom.
 ## Region join key — RESOLVED
 
 Both Redfin and Realtor.com key on **CBSA code**. This eliminates the brief's biggest risk
-(Redfin↔Zillow region mismatch) *for the sale-side sources*. `dim_region.region_id` = CBSA code.
+(Redfin↔Zillow region mismatch) _for the sale-side sources_. `dim_region.region_id` = CBSA code.
 Zillow, when added, also publishes a CBSA/RegionID crosswalk, so it will slot into the same key.
 
 ## Target markets → CBSA (anchor + initial targets)
 
-| Metro | CBSA |
-|---|---|
-| Charlotte, NC | 16740 |
-| Raleigh, NC | 39580 |
-| Atlanta, GA | 12060 |
-| Nashville, TN | 34980 |
-| Tampa, FL | 45300 |
-| Dallas, TX | 19100 |
-| Columbus, OH | 18140 |
+| Metro            | CBSA  |
+| ---------------- | ----- |
+| Charlotte, NC    | 16740 |
+| Raleigh, NC      | 39580 |
+| Atlanta, GA      | 12060 |
+| Nashville, TN    | 34980 |
+| Tampa, FL        | 45300 |
+| Dallas, TX       | 19100 |
+| Columbus, OH     | 18140 |
 | Indianapolis, IN | 26900 |
 
-*(CBSAs to be verified against the live files during ingest.)*
+_(CBSAs to be verified against the live files during ingest.)_
 
 ## Open decision (blocks rent metrics) — for the user
 

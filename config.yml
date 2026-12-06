@@ -4,13 +4,13 @@
 # Target metros. region_id = CBSA code. `name` is matched (case-insensitive substring)
 # against Redfin's REGION / Zillow's RegionName as a fallback when CBSA isn't present.
 markets:
-  - { region_id: "16740", name: "Charlotte, NC",   state: "NC", anchor: true }
-  - { region_id: "39580", name: "Raleigh, NC",     state: "NC" }
-  - { region_id: "12060", name: "Atlanta, GA",     state: "GA" }
-  - { region_id: "34980", name: "Nashville, TN",   state: "TN" }
-  - { region_id: "45300", name: "Tampa, FL",       state: "FL" }
-  - { region_id: "19124", name: "Dallas, TX",      state: "TX" }  # Redfin uses the Dallas-Plano-Irving metro division code
-  - { region_id: "18140", name: "Columbus, OH",    state: "OH" }
+  - { region_id: "16740", name: "Charlotte, NC", state: "NC", anchor: true }
+  - { region_id: "39580", name: "Raleigh, NC", state: "NC" }
+  - { region_id: "12060", name: "Atlanta, GA", state: "GA" }
+  - { region_id: "34980", name: "Nashville, TN", state: "TN" }
+  - { region_id: "45300", name: "Tampa, FL", state: "FL" }
+  - { region_id: "19124", name: "Dallas, TX", state: "TX" } # Redfin uses the Dallas-Plano-Irving metro division code
+  - { region_id: "18140", name: "Columbus, OH", state: "OH" }
   - { region_id: "26900", name: "Indianapolis, IN", state: "IN" }
 
 sources:
