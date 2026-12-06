@@ -26,8 +26,17 @@ jobs:
       - name: Lint
         run: ruff check .
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      # Prettier for Markdown, YAML and JSON, ruff format for Python
+      # (package.json is dev-only; the hook needs no install scripts here).
       - name: Format check
-        run: black --check .
+        run: |
+          npm ci --ignore-scripts
+          npm run format:check
 
       - name: Tests
         run: pytest -q

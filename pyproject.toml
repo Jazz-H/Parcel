@@ -1,10 +1,6 @@
 # Tooling config only — Parcel is run as a module (python -m parcel.run), not
 # installed as a package, so there is no [project] table here.
 
-[tool.black]
-line-length = 88
-target-version = ["py312"]
-
 [tool.ruff]
 line-length = 88
 target-version = "py312"
@@ -21,7 +17,7 @@ select = [
     "SIM", # simplifications
     "ERA", # commented-out code
 ]
-# E501 is black's job, and it formats to 88 already.
+# E501 is the formatter's job (ruff format), and it formats to 88 already.
 ignore = ["E501"]
 
 # Deliberately not enabled: BLE001 (blind except) and the TRY rules. The three

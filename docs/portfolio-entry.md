@@ -1,6 +1,6 @@
 # Parcel — Portfolio Entry Copy
 
-Formatted to match the existing entries (e.g. *KPI Management Dashboard*): a category kicker,
+Formatted to match the existing entries (e.g. _KPI Management Dashboard_): a category kicker,
 descriptive title, one-line subtitle, Company/Role, Stack, Visit-live, then
 Challenge / Approach / Outcome and three Results cards. Keep every line short and scannable.
 Fill the `TODO`s once the Power BI report is published.
@@ -12,7 +12,7 @@ Fill the `TODO`s once the Power BI report is published.
 - **Category:** `Data`
 - **Title:** **Real-Estate Market Analytics**
 - **Subtitle:** An end-to-end pipeline that turns official housing data into a clear view of
-  *where to buy and when* — for a buy-and-hold investor.
+  _where to buy and when_ — for a buy-and-hold investor.
 - **Company:** Personal project
 - **Role:** Data / BI analyst
 - **Stack:** `Python` · `pandas` · `SQL` · `SQLite` · `Power BI` · `DAX`
@@ -20,24 +20,27 @@ Fill the `TODO`s once the Power BI report is published.
 - **Code:** https://github.com/Jazz-H/Parcel
 
 **Challenge**
+
 > Turn scattered public housing data into one view a real-estate investor can act on — which
 > market, and is now the time?
 
 **Approach**
+
 > Built a Python ETL over officially published data (Redfin, Zillow — no scraping), modeled it
 > into a SQLite star schema, and delivered investor metrics in an interactive Power BI report.
 
 **Outcome**
+
 > A refreshable, decision-ready dashboard ranking metros by appreciation, market temperature,
 > and rent-to-price.
 
-**Results** *(three cards — bold header + short line)*
+**Results** _(three cards — bold header + short line)_
 
-| Header | Line |
-|---|---|
-| **End-to-end** | Ingest → model → BI |
+| Header                 | Line                     |
+| ---------------------- | ------------------------ |
+| **End-to-end**         | Ingest → model → BI      |
 | **Officially sourced** | Public data, no scraping |
-| **Refreshable** | Scheduled auto-update |
+| **Refreshable**        | Scheduled auto-update    |
 
 ---
 
@@ -81,10 +84,10 @@ Fill the `TODO`s once the Power BI report is published.
 
 Swap the three qualitative cards for quantified ones once rent data is loaded:
 
-| Header | Line |
-|---|---|
-| **8 metros** | Charlotte + Sun-Belt targets |
-| **14+ yrs** | Monthly history, 2012–2026 |
+| Header          | Line                         |
+| --------------- | ---------------------------- |
+| **8 metros**    | Charlotte + Sun-Belt targets |
+| **14+ yrs**     | Monthly history, 2012–2026   |
 | **10+ metrics** | Appreciation, temp, cap rate |
 
 ---

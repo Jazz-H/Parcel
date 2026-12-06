@@ -1,7 +1,7 @@
 # Parcel
 
 > An end-to-end real-estate **market-analytics** pipeline that turns official public
-> housing data into a single view of *where to buy and whether now is the time* — for a
+> housing data into a single view of _where to buy and whether now is the time_ — for a
 > buy-and-hold investor.
 
 Parcel ingests officially published housing datasets (no scraping), models them into a
@@ -30,12 +30,12 @@ stretch deal screener. See `parcel/db/schema.sql`.
 
 ## Data sources (official, published — no scraping)
 
-| Source | Provides | Status in this build |
-|---|---|---|
-| [Redfin Data Center](https://www.redfin.com/news/data-center/) | sale price, price/sqft, DOM, inventory, months-of-supply, sale-to-list, price-drops | ✅ live |
-| [Zillow Research](https://www.zillow.com/research/data/) (ZORI) | **rents** (rent-to-price, GRM, cap rate) | ⏳ pending network allowlist |
-| [Realtor.com Econ Research](https://www.realtor.com/research/data/) | listing-side cross-check | optional |
-| US Census ACS | income / vacancy enrichment | stretch |
+| Source                                                              | Provides                                                                            | Status in this build         |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------- |
+| [Redfin Data Center](https://www.redfin.com/news/data-center/)      | sale price, price/sqft, DOM, inventory, months-of-supply, sale-to-list, price-drops | ✅ live                      |
+| [Zillow Research](https://www.zillow.com/research/data/) (ZORI)     | **rents** (rent-to-price, GRM, cap rate)                                            | ⏳ pending network allowlist |
+| [Realtor.com Econ Research](https://www.realtor.com/research/data/) | listing-side cross-check                                                            | optional                     |
+| US Census ACS                                                       | income / vacancy enrichment                                                         | stretch                      |
 
 > Both Redfin and Realtor.com key regions on **CBSA code**, so `dim_region.region_id` =
 > CBSA — a clean, durable join key.
@@ -50,6 +50,22 @@ make refresh        # ingest -> transform -> load -> stamp last_updated
 This builds `db/parcel.sqlite`. A small prebuilt sample lives at
 `data/sample/parcel_sample.sqlite` so the Power BI report can be assembled without
 re-downloading sources.
+
+## Development setup
+
+Once per clone:
+
+```bash
+make install-dev    # pip: pandas, requests, PyYAML, python-dotenv + ruff and pytest
+npm ci              # dev-only tools: prettier 3.10.2, husky 9.1.7, lint-staged 17.6.3
+```
+
+`npm ci` (not `npm install`, which can rewrite the lockfile) also turns on the Husky
+pre-commit hook, which formats the staged files: Prettier (defaults, `.prettierrc.json` is
+`{}`) for Markdown, YAML and JSON, and `ruff format` for Python. Nothing in `package.json`
+ships or runs in the pipeline. `make lint` runs the same checks CI does (`ruff check`,
+`ruff format --check`, `prettier --check`); `make format` fixes them; `make test` runs pytest.
+Python 3.12 and Node 22 are what CI uses.
 
 ## Power BI
 
@@ -101,7 +117,11 @@ for the source-field findings.
 parcel/        # python package: ingest/ transform/ db/ config.py run.py
 data/sample/   # committed sample DB + CSV exports (reproducible without network)
 db/            # built parcel.sqlite (gitignored; sample committed)
+tests/         # pytest: the transforms (clean, geo, metrics)
 powerbi/       # MEASURES.md (DAX, relationships, wireframes)
-docs/          # data-spike findings, architecture notes
+docs/          # data-spike findings, architecture notes; docs/agents/ for Claude Code
 config.yml     # target markets + source URLs
+CLAUDE.md      # purpose & direction (draft), Layout: By-Type
+GLOSSARY.md    # the project's terms
+package.json   # dev-only: Prettier + the Husky pre-commit hook (nothing ships)
 ```

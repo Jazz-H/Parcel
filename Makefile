@@ -9,11 +9,13 @@ install-dev:
 # Lint and formatting, same checks CI runs.
 lint:
 	ruff check .
-	black --check .
+	ruff format --check .
+	npx prettier --check .
 
 format:
 	ruff check --fix .
-	black .
+	ruff format .
+	npx prettier --write .
 
 test:
 	pytest -q

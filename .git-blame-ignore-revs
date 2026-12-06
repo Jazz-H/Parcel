@@ -1,0 +1,5 @@
+# Formatting-only commits, skipped by git blame (git config blame.ignoreRevsFile .git-blame-ignore-revs)
+# Format the repo once with Prettier and ruff format
+e5e4218b4c07e48b51d4140b18d861adf7f13af9
+# Formatting setup: its pre-commit hook reformatted README.md and ci.yml
+1d06ad8cc9f00c6aedeb929ebe3072cb1e04e911

@@ -7,7 +7,7 @@ name: Refresh Parcel data
 
 on:
   schedule:
-    - cron: "0 12 * * 1"   # every Monday 12:00 UTC (Redfin updates weekly)
+    - cron: "0 12 * * 1" # every Monday 12:00 UTC (Redfin updates weekly)
   workflow_dispatch: {}
 
 permissions:
